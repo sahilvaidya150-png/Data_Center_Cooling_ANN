@@ -1,0 +1,11 @@
+numpy
+pandas
+tensorflow
+scikit-learn
+matplotlib
+joblib
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+psycopg2-binary

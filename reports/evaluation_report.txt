@@ -1,0 +1,21 @@
+DATA CENTER TEMPERATURE FORECASTING USING ANN
+================================================
+
+Dataset: Marconi A2 Data Center
+Selected Node: r065c01s01
+Forecast Horizon: 30 Minutes
+Input Features: 96
+
+PERFORMANCE METRICS
+-------------------
+MAE  : 1.3324 °C
+RMSE : 1.6171 °C
+R2   : 0.4360
+Bias : -1.2015 °C
+
+Test Samples: 15169
+
+Bias = mean(predicted temperature - actual temperature).
+
+This is a temperature forecasting prototype, not a validated
+cooling-failure classification system.
