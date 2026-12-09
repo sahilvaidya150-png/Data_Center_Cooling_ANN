@@ -29,11 +29,19 @@ from tensorflow.keras.callbacks import EarlyStopping
 tf.random.set_seed(42)
 np.random.seed(42)
 
-DATA_DIR = Path("/content/drive/MyDrive/Data_Center_Cooling_ANN/dataset/raw")
+BASE_DIR = Path(__file__).resolve().parents[2]
 
-MODEL_DIR = Path("/content/drive/MyDrive/Data_Center_Cooling_ANN/models")
+DATA_DIR = BASE_DIR / "dataset" / "raw"
+
+MODEL_DIR = BASE_DIR / "models"
+
+REPORT_DIR = BASE_DIR / "reports"
+
+FIGURE_DIR = REPORT_DIR / "figures"
 
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
 FILES = {
     "inlet": "Marconi_A2_Inlet_Air_Temp.csv.gz",
@@ -109,7 +117,7 @@ if not common_nodes:
         "Inspect the CSV structure before merging."
     )
 
-NODE = common_nodes[0]
+NODE = "r065c01s01" if "r065c01s01" in common_nodes else common_nodes[0]
 
 print("\nSelected node:", NODE)
 print("Available common nodes:", len(common_nodes))
@@ -453,7 +461,9 @@ plt.title("ANN Training and Validation Loss")
 
 plt.legend()
 plt.grid()
-plt.show()
+plt.tight_layout()
+plt.savefig(FIGURE_DIR / "training_loss.png", dpi=150)
+plt.close()
 
 
 # =====================================================
@@ -479,7 +489,9 @@ plt.title("30-Minute Future Temperature Prediction")
 
 plt.legend()
 plt.grid()
-plt.show()
+plt.tight_layout()
+plt.savefig(FIGURE_DIR / "actual_vs_predicted.png", dpi=150)
+plt.close()
 
 
 # =====================================================

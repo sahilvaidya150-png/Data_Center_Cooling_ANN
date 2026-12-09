@@ -1,6 +1,7 @@
-numpy
-pandas
-tensorflow
+numpy>=2.1
+pandas>=2.3
+tensorflow==2.22.0
+keras==3.16.0
 scikit-learn
 matplotlib
 joblib

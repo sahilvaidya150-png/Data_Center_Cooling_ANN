@@ -5,10 +5,14 @@ import numpy as np
 import tensorflow as tf
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
-from database import save_prediction, engine
+try:
+    from .database import save_prediction, engine
+except ImportError:
+    from database import save_prediction, engine
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 MODEL_DIR = BASE_DIR / "models"
@@ -17,6 +21,14 @@ app = FastAPI(
     title="Data Center Cooling Prediction API",
     description="ANN-based 30-minute temperature forecasting",
     version="1.2.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 model = tf.keras.models.load_model(
@@ -46,10 +58,17 @@ def home():
 
 @app.get("/health")
 def health():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        database_enabled = True
+    except Exception:
+        database_enabled = False
+
     return {
         "status": "healthy",
         "model_loaded": model is not None,
-        "database_enabled": True
+        "database_enabled": database_enabled
     }
 
 
@@ -91,6 +110,8 @@ def get_prediction_history(limit: int = 20):
                     **record,
                     "created_at": (
                         record["created_at"].isoformat()
+                        if hasattr(record["created_at"], "isoformat")
+                        else str(record["created_at"])
                         if record["created_at"]
                         else None
                     )
