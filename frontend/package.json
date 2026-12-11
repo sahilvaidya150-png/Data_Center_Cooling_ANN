@@ -2,6 +2,14 @@
   "name": "cooling-dashboard",
   "version": "1.0.0",
   "private": true,
+  "author": {
+    "name": "Sahil Vaidya",
+    "url": "https://github.com/sahilvaidya150-png"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahilvaidya150-png/Data_Center_Cooling_ANN.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
