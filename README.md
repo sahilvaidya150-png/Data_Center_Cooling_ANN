@@ -4,15 +4,15 @@
 
 **Predict. Monitor. Understand.**
 
+**Maintainer:** Sahil Vaidya · **GitHub:** [sahilvaidya150-png](https://github.com/sahilvaidya150-png) · **Repository:** [Data_Center_Cooling_ANN](https://github.com/sahilvaidya150-png/Data_Center_Cooling_ANN)
+
 ---
 
 ## 📌 About the Project
 
-CoolSense AI is an Artificial Neural Network (ANN) based prototype
-that forecasts data center inlet air temperature 30 minutes ahead.
+CoolSense AI is an Artificial Neural Network (ANN) based prototype that forecasts data center inlet air temperature 30 minutes ahead.
 
-It integrates machine learning, a FastAPI backend, PostgreSQL
-prediction history and a React dashboard.
+It integrates machine learning, a FastAPI backend, local SQLite prediction history, and a React dashboard.
 
 - **Selected node:** `r065c01s01`
 - **Sampling interval:** 5 minutes
@@ -24,7 +24,7 @@ prediction history and a React dashboard.
 - 🧠 ANN model using TensorFlow and Keras
 - 📊 Interactive React dashboard
 - ⚙️ FastAPI prediction backend
-- 🗄️ PostgreSQL database using Neon
+- 🗄️ Local SQLite prediction history
 - 📈 Model performance analytics
 - 📁 Prediction history CSV export
 - 🔍 Backend and model health monitoring
@@ -39,6 +39,7 @@ Sensor measurements:
 - Power consumption
 
 Raw dataset files are excluded from GitHub because of their large size.
+
 Place the three original files inside `dataset/raw/`:
 
 - `Marconi_A2_Inlet_Air_Temp.csv.gz`
@@ -76,10 +77,10 @@ Results from the saved test prediction dataset:
 
 | Metric | Result |
 |---|---:|
-| MAE | 1.3324 °C |
-| RMSE | 1.6171 °C |
-| R² Score | 0.4360 |
-| Bias | -1.2015 °C |
+| MAE | 1.2437 °C |
+| RMSE | 1.5119 °C |
+| R² Score | 0.5069 |
+| Bias | -1.1096 °C |
 | Test samples | 15,169 |
 
 ## 🖥️ Technology Stack
@@ -90,7 +91,7 @@ Results from the saved test prediction dataset:
 | Machine Learning | TensorFlow, Keras, Scikit-learn |
 | Data Processing | NumPy, Pandas |
 | Backend | FastAPI, SQLAlchemy |
-| Database | PostgreSQL, Neon |
+| Database | SQLite |
 | Frontend | React, Vite |
 | Visualization | Recharts, Matplotlib |
 
@@ -108,35 +109,50 @@ Results from the saved test prediction dataset:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sahilvaidya150-png/Data_Center_Cooling_ANN.git
 cd Data_Center_Cooling_ANN
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 3. Configure the database
+### 3. Install frontend dependencies
 
-Set your own PostgreSQL connection string using the `DATABASE_URL`
-environment variable. Never upload database credentials to GitHub.
+```bash
+npm --prefix frontend install
+```
+
+The backend uses `coolingsense.db` (SQLite) in the project root by default. No database server or credentials are required.
 
 ### 4. Start the backend
 
+From the project root, run:
+
 ```bash
-uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8001
+python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8001
 ```
 
 API documentation: `http://127.0.0.1:8001/docs`
 
 ### 5. Start the frontend
 
+In a second terminal, from the project root:
+
 ```bash
-cd frontend
-npm install
-npm run dev
+npm --prefix frontend run dev -- --host 127.0.0.1
+```
+
+Open the frontend URL printed by Vite (normally `http://127.0.0.1:5173`). The Vite development server proxies `/api` requests to the backend on port `8001`.
+
+### Optional: Retrain the model
+
+The included model can be used without retraining. To train it again, place all three dataset files in `dataset/raw/` as listed above, install the Python dependencies, then run:
+
+```bash
+python ml/training/train.py
 ```
 
 ## 🔗 API Endpoints
@@ -177,8 +193,7 @@ The prediction endpoint expects 96 raw historical input features.
 
 **Academic / Portfolio Prototype**
 
-Built to explore ANN-based data center temperature forecasting
-and full-stack dashboard integration.
+Built to explore ANN-based data center temperature forecasting and full-stack dashboard integration.
 
 ---
 
